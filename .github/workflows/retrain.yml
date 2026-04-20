@@ -69,6 +69,7 @@ jobs:
           if [ "${{ github.event.inputs.force || 'false' }}" = "true" ]; then
             FORCE_FLAG="--force"
           fi
+          export PYTHONPATH="$GITHUB_WORKSPACE"
           uv run python src/pipeline/retrain_pipeline.py --strategy "$STRATEGY" $FORCE_FLAG
 
       - name: Collect retraining decision
